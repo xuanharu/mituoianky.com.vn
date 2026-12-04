@@ -16,6 +16,8 @@
     const DATA_HEADER = '/* File này được tạo tự động bởi trang quản trị (admin.html). Không cần sửa tay. */\n';
     const DEFAULT_GH = { owner: 'xuanharu', repo: 'mituoianky.com.vn', branch: 'master', token: '' };
     const MAX_IMG = 1600;
+    /* Mở qua "Quan-tri.bat" (localhost) => xuất bản bằng Git trên máy, không cần token */
+    const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
     /* Block kinds shown in the "Chèn" panel and the + / slash menus */
     const KINDS = [
@@ -151,7 +153,7 @@
     }
 
     function ghReady() {
-        return !!(gh.owner && gh.repo && gh.branch && gh.token);
+        return LOCAL || !!(gh.owner && gh.repo && gh.branch && gh.token);
     }
 
     function isDirty() {
@@ -256,7 +258,7 @@
     function updateConn() {
         const el = $('connStatus');
         el.classList.toggle('ok', ghReady());
-        el.querySelector('span').textContent = ghReady() ? 'Đã kết nối GitHub' : 'Chưa kết nối xuất bản';
+        el.querySelector('span').textContent = LOCAL ? 'Sẵn sàng xuất bản' : ghReady() ? 'Đã kết nối GitHub' : 'Chưa kết nối xuất bản';
     }
 
     /* ---------------------------- Publish ---------------------------- */
@@ -270,7 +272,50 @@
         progressModal.show();
     }
 
+    /** Local mode: send everything to admin-server.js, which writes the files and runs git commit + push. */
+    async function publishLocal() {
+        const mapping = new Map();
+        const images = [];
+        const stamp = Date.now().toString(36);
+        posts.forEach((p) => forEachImage(clone(p), (src) => {
+            if (String(src || '').startsWith('data:image/') && !mapping.has(src)) {
+                const path = IMG_DIR + '/' + p.id.slice(0, 50) + '-' + stamp + '-' + (images.length + 1) + '.jpg';
+                mapping.set(src, path);
+                images.push({ path: path, b64: src.split(',')[1] });
+            }
+            return src;
+        }));
+        const out = clone(posts);
+        out.forEach((p) => forEachImage(p, (src) => mapping.get(src) || src));
+        try {
+            progress('Đang xuất bản' + (images.length ? ' (' + images.length + ' ảnh)' : '') + '…');
+            const res = await fetch('/api/publish', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data: serialize(out), images: images, message: 'Cập nhật bài viết từ trang quản trị' })
+            });
+            const r = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(r.error || ('Lỗi máy chủ (' + res.status + ')'));
+            mapping.forEach((path, dataUrl) => { imgCache[path] = dataUrl; });
+            posts.forEach((p) => forEachImage(p, (src) => mapping.get(src) || src));
+            remoteMissing = false;
+            base = clone(posts);
+            saveWork(true);
+            updatePending();
+            renderList();
+            if (current) { renderCover(); renderBlocks(); }
+            progress('<i class="fa fa-check-circle text-success fa-2x mb-2 d-block"></i><strong>Đã xuất bản!</strong><br><small class="text-muted">Website sẽ cập nhật sau khoảng 1–2 phút.</small>', true);
+        } catch (err) {
+            const msg = err instanceof TypeError ? 'Không liên lạc được với máy chủ quản trị. Hãy mở lại bằng file "Quan-tri.bat".' : err.message;
+            progress('<i class="fa fa-times-circle fa-2x mb-2 d-block"></i>Xuất bản thất bại.<br><small>' + escapeHtml(msg) + '</small>', true, true);
+        }
+    }
+
     async function publish() {
+        if (LOCAL) {
+            if (!isDirty()) { toast('Không có thay đổi nào cần xuất bản.'); return; }
+            return publishLocal();
+        }
         if (!ghReady()) {
             openSettings('Kết nối GitHub để xuất bản trực tiếp. Nếu chưa có mã truy cập, bạn có thể bấm "Tải file dữ liệu" ở trang danh sách.');
             return;
@@ -367,7 +412,7 @@
     }
 
     $('btnSettings').addEventListener('click', () => openSettings());
-    $('connStatus').addEventListener('click', () => openSettings());
+    $('connStatus').addEventListener('click', () => { if (!LOCAL) openSettings(); });
     $('ghTest').addEventListener('click', async () => {
         const prev = gh;
         gh = readSettingsForm();
@@ -1545,6 +1590,8 @@
         posts.forEach((p) => { p.blocks = p.blocks || []; });
         renderList();
         route();
-        if (ghReady()) syncRemote(false);
+        if (LOCAL) {
+            ['btnSettings', 'btnDownload'].forEach((id) => $(id).classList.add('d-none'));
+        } else if (ghReady()) syncRemote(false);
     })();
 })();
