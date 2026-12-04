@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>Bài viết | Mì tươi An Ký</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="mì vắt, hoành thánh, sủi cảo, An Ký, công thức, thông báo, sự kiện" name="keywords">
+    <meta content="Thông báo, sự kiện và công thức nấu ăn với mì vắt, lá hoành thánh, lá sủi cảo An Ký." name="description">
+
+    <link rel="icon" type="image/png" href="img/brand_logo.png">
+    <link href="img/favicon.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+                <img src="img/brand_logo.png" alt="An Ký" height="60">
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav mx-auto p-4 p-lg-0">
+                    <a href="index.html" class="nav-item nav-link">Trang chủ</a>
+                    <a href="about.html" class="nav-item nav-link">Liên hệ</a>
+                    <a href="product.html" class="nav-item nav-link">Sản phẩm</a>
+                    <a href="posts.html" class="nav-item nav-link active">Bài viết</a>
+                </div>
+                <div class=" d-none d-lg-flex">
+                    <div class="flex-shrink-0 btn-lg-square border border-light rounded-circle">
+                        <i class="fa fa-phone text-primary"></i>
+                    </div>
+                    <div class="ps-3">
+                        <small class="text-primary mb-0">Gọi ngay</small>
+                        <p class="text-light fs-5 mb-0">+84 399288577</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn" data-wow-delay="0.1s" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/banner_6.jpg'); background-size: cover; background-position: center;">
+        <div class="container text-center pt-5 pb-3">
+            <h1 class="display-4 text-white animated slideInDown mb-3">Bài viết</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Trang chủ</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Bài viết</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Posts Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <p class="text-primary text-uppercase mb-2">// Tin tức An Ký</p>
+                <h1 class="display-6 mb-3">Thông báo, sự kiện & công thức</h1>
+            </div>
+
+            <!-- Topic filter -->
+            <div class="post-filters text-center mb-5 wow fadeInUp" data-wow-delay="0.2s">
+                <button type="button" class="btn-filter active" data-filter="all">Tất cả</button>
+                <button type="button" class="btn-filter" data-filter="thong-bao"><i class="fa fa-bullhorn me-2"></i>Thông báo</button>
+                <button type="button" class="btn-filter" data-filter="su-kien"><i class="fa fa-calendar-alt me-2"></i>Sự kiện</button>
+                <button type="button" class="btn-filter" data-filter="cong-thuc"><i class="fa fa-utensils me-2"></i>Công thức</button>
+            </div>
+
+            <div class="row g-5">
+                <!-- Post list (latest first) -->
+                <div class="col-lg-8">
+                    <div class="row g-4" id="postList"></div>
+                    <p class="text-center text-muted py-5 d-none" id="postEmpty">Chưa có bài viết nào trong chủ đề này.</p>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <aside class="post-sidebar">
+                        <div class="sidebar-box">
+                            <h4 class="sidebar-title"><i class="fa fa-star text-accent me-2"></i>Nổi bật</h4>
+                            <div id="featuredPosts"></div>
+                        </div>
+                        <div class="sidebar-box sidebar-cta">
+                            <h5 class="text-white mb-2">Đặt hàng sỉ & lẻ</h5>
+                            <p class="mb-3">Mì vắt, lá hoành thánh, lá sủi cảo làm mới mỗi ngày.</p>
+                            <a href="tel:+84399288577" class="btn btn-light rounded-pill px-4"><i class="fa fa-phone-alt text-primary me-2"></i>0399 288 577</a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Posts End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Mì tươi An Ký</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>112/20 Trần Văn Kiểu, Khu II, Bình Phú, Hồ Chí Minh</p>
+                    <p class="mb-2"><i class="fa fa-phone me-3"></i>+84 399288577</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>kieungannguyen2202@gmail.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/profile.php?id=61589121127930"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-zalo"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Truy cập nhanh</h4>
+                    <a class="btn btn-link" href="index.html">Trang chủ</a>
+                    <a class="btn btn-link" href="about.html">Liên hệ</a>
+                    <a class="btn btn-link" href="product.html">Sản phẩm</a>
+                    <a class="btn btn-link" href="posts.html">Bài viết</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Sản phẩm</h4>
+                    <a class="btn btn-link" href="product.html">Mì vắt sợi nhỏ</a>
+                    <a class="btn btn-link" href="product.html">Mì vắt sợi lớn</a>
+                    <a class="btn btn-link" href="product.html">Lá hoành thánh</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Chứng nhận</h4>
+                    <p>Đã hoàn thành thủ tục thông báo website thương mại điện tử với Bộ Công Thương</p>
+                    <img src="img/logo-da-thong-bao-bo-cong-thuong.webp" alt="Đã thông báo Bộ Công Thương" style="max-width: 200px; width: 100%; height: auto;">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/counterup/waypoints.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script src="js/posts.js"></script>
+    <script>
+        (function () {
+            const list = document.getElementById('postList');
+            const empty = document.getElementById('postEmpty');
+            const buttons = document.querySelectorAll('.btn-filter');
+
+            list.innerHTML = getSortedPosts().map(renderPostCard).join('');
+            renderFeatured('featuredPosts');
+
+            function applyFilter(filter) {
+                let visible = 0;
+                list.querySelectorAll('.post-col').forEach(function (col) {
+                    const show = filter === 'all' || col.dataset.category === filter;
+                    col.classList.toggle('d-none', !show);
+                    if (show) visible++;
+                });
+                empty.classList.toggle('d-none', visible > 0);
+                buttons.forEach(function (b) {
+                    b.classList.toggle('active', b.dataset.filter === filter);
+                });
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const filter = btn.dataset.filter;
+                    applyFilter(filter);
+                    const url = filter === 'all' ? 'posts.html' : 'posts.html?topic=' + filter;
+                    history.replaceState(null, '', url);
+                });
+            });
+
+            // Support links like posts.html?topic=cong-thuc
+            const topic = new URLSearchParams(location.search).get('topic');
+            applyFilter(topic && POST_CATEGORIES[topic] ? topic : 'all');
+        })();
+    </script>
+</body>
+
+</html>
