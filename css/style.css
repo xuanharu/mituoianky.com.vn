@@ -1325,3 +1325,93 @@ h6,
         grid-template-columns: 1fr;
     }
 }
+
+
+/*** Post blocks (written in admin.html) ***/
+
+.post-content .pb-h1 {
+    font-size: 1.7rem;
+    margin: 32px 0 14px;
+    color: var(--dark);
+}
+
+.post-content .pb-h2 {
+    font-size: 1.35rem;
+    margin: 28px 0 12px;
+    color: var(--dark);
+}
+
+.post-content .pb-h3 {
+    font-size: 1.12rem;
+    margin: 22px 0 10px;
+    color: var(--secondary);
+}
+
+.post-content .pb-quote {
+    background: var(--light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.post-content .pb-divider {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: .4;
+    margin: 32px 0;
+}
+
+.post-content .pb-figure {
+    margin: 24px 0;
+    text-align: center;
+}
+
+.post-content .pb-figure img {
+    width: 100%;
+    border-radius: 10px;
+    margin: 0;
+}
+
+.post-content figcaption,
+.pb-gallery-caption {
+    font-size: 14px;
+    color: #888;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.pb-gallery {
+    margin: 24px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+}
+
+.pb-gallery .carousel-item img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0;
+    margin: 0;
+}
+
+.pb-gallery .pb-gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 36px 20px 34px;
+    text-align: center;
+    color: #fff;
+    font-style: normal;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .65));
+}
+
+.pb-gallery .carousel-indicators {
+    margin-bottom: 10px;
+}

@@ -167,6 +167,7 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
+    <script src="js/posts-data.js"></script>
     <script src="js/posts.js"></script>
     <script>
         (function () {
@@ -190,24 +191,16 @@
 
             document.title = post.title + ' | Mì tươi An Ký';
             const metaDesc = document.querySelector('meta[name="description"]');
-            if (metaDesc) metaDesc.setAttribute('content', post.excerpt);
+            if (metaDesc) metaDesc.setAttribute('content', postExcerpt(post));
             document.getElementById('crumbCategory').textContent = categoryLabel(post.category);
 
-            article.innerHTML = `
-                <a href="posts.html?topic=${post.category}" class="post-tag post-tag-static post-tag-${post.category}">${categoryLabel(post.category)}</a>
-                <h1 class="post-article-title">${post.title}</h1>
-                <div class="post-meta">
-                    <span><i class="far fa-calendar-alt text-primary me-2"></i>${formatPostDate(post.date)}</span>
-                    <span><i class="far fa-user text-primary me-2"></i>An Ký</span>
-                </div>
-                <img class="post-article-img" src="${post.image}" alt="${post.title}">
-                <p class="post-lead">${post.excerpt}</p>
-                <div class="post-content">${post.content}</div>
+            article.innerHTML = renderArticle(post) + `
                 <div class="post-share">
                     <span class="fw-semibold me-2">Chia sẻ:</span>
                     <a class="btn btn-square btn-primary rounded-circle" target="_blank" rel="noopener"
                        href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}"><i class="fab fa-facebook-f"></i></a>
                 </div>`;
+            startGalleries(article);
 
             // Previous / next post (by date)
             const sorted = getSortedPosts();
@@ -215,8 +208,8 @@
             const newer = sorted[idx - 1];
             const older = sorted[idx + 1];
             document.getElementById('postNav').innerHTML = `
-                <div>${older ? `<a href="${postUrl(older)}"><small><i class="fa fa-arrow-left me-1"></i>Bài trước</small><span>${older.title}</span></a>` : ''}</div>
-                <div class="text-end">${newer ? `<a href="${postUrl(newer)}"><small>Bài tiếp<i class="fa fa-arrow-right ms-1"></i></small><span>${newer.title}</span></a>` : ''}</div>`;
+                <div>${older ? `<a href="${postUrl(older)}"><small><i class="fa fa-arrow-left me-1"></i>Bài trước</small><span>${escapeHtml(older.title)}</span></a>` : ''}</div>
+                <div class="text-end">${newer ? `<a href="${postUrl(newer)}"><small>Bài tiếp<i class="fa fa-arrow-right ms-1"></i></small><span>${escapeHtml(newer.title)}</span></a>` : ''}</div>`;
         })();
     </script>
 </body>

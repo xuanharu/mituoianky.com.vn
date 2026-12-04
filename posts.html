@@ -84,7 +84,7 @@
         <div class="container">
             <div class="text-center mx-auto mb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
                 <p class="text-primary text-uppercase mb-2">// Tin tức An Ký</p>
-                <h1 class="display-6 mb-3">Thông báo, sự kiện & công thức</h1>
+                <h1 class="display-6 mb-3">BÀI VIẾT</h1>
             </div>
 
             <!-- Topic filter -->
@@ -174,9 +174,10 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
+    <script src="js/posts-data.js"></script>
     <script src="js/posts.js"></script>
     <script>
-        (function () {
+        (function() {
             const list = document.getElementById('postList');
             const empty = document.getElementById('postEmpty');
             const buttons = document.querySelectorAll('.btn-filter');
@@ -186,19 +187,19 @@
 
             function applyFilter(filter) {
                 let visible = 0;
-                list.querySelectorAll('.post-col').forEach(function (col) {
+                list.querySelectorAll('.post-col').forEach(function(col) {
                     const show = filter === 'all' || col.dataset.category === filter;
                     col.classList.toggle('d-none', !show);
                     if (show) visible++;
                 });
                 empty.classList.toggle('d-none', visible > 0);
-                buttons.forEach(function (b) {
+                buttons.forEach(function(b) {
                     b.classList.toggle('active', b.dataset.filter === filter);
                 });
             }
 
-            buttons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
+            buttons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
                     const filter = btn.dataset.filter;
                     applyFilter(filter);
                     const url = filter === 'all' ? 'posts.html' : 'posts.html?topic=' + filter;

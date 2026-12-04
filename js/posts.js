@@ -1,18 +1,8 @@
 /* =====================================================================
  * BÀI VIẾT – An Ký
  * ---------------------------------------------------------------------
- * HƯỚNG DẪN THÊM BÀI VIẾT MỚI (dành cho quản trị viên):
- *   1. Copy một khối { ... } trong mảng POSTS bên dưới.
- *   2. Đổi các trường:
- *        id        : mã bài viết, viết thường, không dấu, nối bằng "-" (duy nhất)
- *        title     : tiêu đề
- *        category  : "thong-bao" | "su-kien" | "cong-thuc"
- *        date      : ngày đăng, định dạng "YYYY-MM-DD"
- *        image     : đường dẫn ảnh (ví dụ "img/noodle_4.png")
- *        excerpt   : mô tả ngắn hiển thị trên thẻ bài viết
- *        featured  : true nếu muốn hiển thị ở cột "Nổi bật"
- *        content   : nội dung bài viết (HTML: <p>, <h3>, <ul>, <ol>, <img>...)
- *   3. Lưu file. Bài viết tự sắp xếp từ mới nhất đến cũ nhất.
+ * Dữ liệu bài viết nằm trong js/posts-data.js và được quản lý
+ * bằng trang quản trị (admin.html). File này chỉ chứa các hàm hiển thị.
  * ===================================================================== */
 
 const POST_CATEGORIES = {
@@ -21,208 +11,80 @@ const POST_CATEGORIES = {
     'cong-thuc': { label: 'Công thức', icon: 'fa-utensils' }
 };
 
-const POSTS = [
-    {
-        id: 'uu-dai-thang-12-mi-vat',
-        title: 'Ưu đãi tháng 12: Đặt 50 vắt mì tặng thêm 5 vắt',
-        category: 'thong-bao',
-        date: '2026-12-02',
-        image: 'img/product_noodle_0.jpg',
-        excerpt: 'Từ 01/12 đến 31/12, khách sỉ đặt từ 50 vắt mì sợi nhỏ hoặc sợi lớn sẽ được tặng thêm 5 vắt cùng loại.',
-        featured: true,
-        content: `
-            <p>Để tri ân quý khách hàng, chủ quán và đại lý đã đồng hành cùng An Ký trong năm qua, chúng tôi triển khai chương trình ưu đãi đặc biệt trong suốt tháng 12.</p>
-            <h3>Nội dung ưu đãi</h3>
-            <ul>
-                <li>Đặt từ <strong>50 vắt</strong> mì vắt sợi nhỏ hoặc sợi lớn: tặng thêm <strong>5 vắt</strong> cùng loại.</li>
-                <li>Đặt từ <strong>100 vắt</strong>: tặng thêm <strong>12 vắt</strong> và miễn phí giao hàng nội thành TP.HCM.</li>
-                <li>Áp dụng cho cả đơn đặt qua Zalo và điện thoại.</li>
-            </ul>
-            <h3>Giá tham khảo</h3>
-            <p>Mì vắt sợi nhỏ và sợi lớn: <strong>25 – 35.000đ / 10 vắt</strong> tùy số lượng. Sợi mì dai mềm, giòn nhẹ, thơm mùi trứng, không chất bảo quản.</p>
-            <h3>Thời gian áp dụng</h3>
-            <p>Từ ngày 01/12/2026 đến hết ngày 31/12/2026, hoặc đến khi hết số lượng ưu đãi trong ngày.</p>
-            <p>Liên hệ ngay <strong>0399 288 577</strong> để giữ suất giao sớm nhất!</p>
-        `
-    },
-    {
-        id: 'cach-lam-sui-cao-nuoc-tom-thit',
-        title: 'Cách làm sủi cảo nước tôm thịt chuẩn vị tại nhà',
-        category: 'cong-thuc',
-        date: '2026-11-28',
-        image: 'img/dumpling_5.png',
-        excerpt: 'Chỉ với lá sủi cảo An Ký, tôm tươi và thịt heo xay, bạn đã có ngay tô sủi cảo nước nóng hổi cho cả nhà.',
-        featured: true,
-        content: `
-            <p>Sủi cảo nước là món ăn quen thuộc, dễ làm mà lại rất được lòng cả người lớn lẫn trẻ nhỏ. Bí quyết nằm ở lớp vỏ mỏng mịn, dai dẻo – đúng như lá sủi cảo An Ký.</p>
-            <h3>Nguyên liệu (khoảng 30 viên)</h3>
-            <ul>
-                <li>300g lá sủi cảo An Ký (cỡ 8cm)</li>
-                <li>200g tôm tươi, bóc vỏ, băm nhỏ</li>
-                <li>200g thịt heo xay (nạc dăm)</li>
-                <li>3 cây nấm mèo, 1 củ hành tím, hành lá</li>
-                <li>Gia vị: nước mắm, tiêu, dầu mè, hạt nêm</li>
-                <li>1 lít nước dùng xương, cải ngọt</li>
-            </ul>
-            <h3>Cách làm</h3>
-            <ol>
-                <li>Trộn đều tôm, thịt, nấm mèo, hành tím băm với 1 muỗng nước mắm, ½ muỗng tiêu, 1 muỗng dầu mè. Ướp 15 phút.</li>
-                <li>Đặt 1 muỗng nhân vào giữa lá, chấm chút nước quanh mép rồi gấp đôi, ép chặt và xếp nếp.</li>
-                <li>Đun sôi nước dùng, nêm vừa ăn. Thả sủi cảo vào, nấu đến khi viên nổi lên thêm 2 phút.</li>
-                <li>Cho cải ngọt vào chần sơ, múc ra tô, rắc hành lá, tiêu và hành phi.</li>
-            </ol>
-            <p><strong>Mẹo nhỏ:</strong> Lá sủi cảo An Ký có 3 kích cỡ 7, 8 và 10cm. Cỡ 8cm là vừa nhất cho sủi cảo nước, cỡ 10cm phù hợp làm há cảo chiên.</p>
-        `
-    },
-    {
-        id: 'ra-mat-la-sui-cao-3-kich-co',
-        title: 'Ra mắt lá sủi cảo 3 kích cỡ 7 – 8 – 10cm',
-        category: 'su-kien',
-        date: '2026-11-20',
-        image: 'img/banner_5.jpg',
-        excerpt: 'An Ký chính thức cung cấp lá sủi cảo với 3 kích cỡ, đáp ứng mọi nhu cầu từ quán mì, nhà hàng dimsum đến gia đình.',
-        featured: true,
-        content: `
-            <p>Sau thời gian lắng nghe góp ý từ các chủ quán, An Ký chính thức ra mắt dòng lá sủi cảo với <strong>3 kích cỡ cạnh 7cm, 8cm và 10cm</strong>.</p>
-            <h3>Chọn kích cỡ phù hợp</h3>
-            <ul>
-                <li><strong>7cm:</strong> hoành thánh nhỏ, ăn kèm mì vắt.</li>
-                <li><strong>8cm:</strong> sủi cảo nước, sủi cảo hấp.</li>
-                <li><strong>10cm:</strong> há cảo chiên, xíu mại, các món dimsum lớn.</li>
-            </ul>
-            <p>Lá bánh được cán mỏng đều, mềm mịn nhưng kết cấu chắc chắn, không bị rách khi gói và giữ được độ dai sau khi nấu.</p>
-            <p>Giá bán: <strong>40 – 50.000đ / kg</strong>, nhận đơn sỉ và lẻ. Liên hệ để nhận mẫu thử cho quán của bạn.</p>
-        `
-    },
-    {
-        id: 'mi-xao-gion-thap-cam',
-        title: 'Mì xào giòn thập cẩm từ mì vắt sợi nhỏ',
-        category: 'cong-thuc',
-        date: '2026-11-12',
-        image: 'img/noodle_4.png',
-        excerpt: 'Sợi mì nhỏ chiên vàng giòn rụm, rưới sốt hải sản và rau củ sánh mịn – món ngon đãi khách cực kỳ đơn giản.',
-        featured: false,
-        content: `
-            <p>Mì vắt sợi nhỏ An Ký có độ dai giòn tự nhiên và thơm mùi trứng, khi chiên lên sẽ vàng đều và giòn lâu hơn.</p>
-            <h3>Nguyên liệu (2 phần)</h3>
-            <ul>
-                <li>4 vắt mì sợi nhỏ An Ký</li>
-                <li>150g tôm, 100g mực, 100g thịt heo thái mỏng</li>
-                <li>Cải thìa, cà rốt, súp lơ, nấm</li>
-                <li>Dầu hào, nước tương, bột năng</li>
-            </ul>
-            <h3>Cách làm</h3>
-            <ol>
-                <li>Trụng mì qua nước sôi 100°C khoảng 48 giây, xả nước lạnh và để thật ráo.</li>
-                <li>Dàn mì thành bánh tròn, chiên ngập dầu đến khi vàng giòn hai mặt.</li>
-                <li>Xào tôm, mực, thịt với tỏi, thêm rau củ, nêm dầu hào và nước tương.</li>
-                <li>Hòa bột năng với nước, cho vào chảo để sốt sánh lại, rưới lên mì giòn.</li>
-            </ol>
-        `
-    },
-    {
-        id: 'mot-ngay-tai-xuong-mi-an-ky',
-        title: 'Một ngày tại xưởng mì An Ký',
-        category: 'su-kien',
-        date: '2026-11-07',
-        image: 'img/banner_4.jpg',
-        excerpt: 'Ghé thăm xưởng sản xuất để thấy mỗi vắt mì được làm mới mỗi ngày, chia vắt thủ công và đóng gói cẩn thận ra sao.',
-        featured: false,
-        content: `
-            <p>Mỗi sáng sớm, xưởng mì An Ký tại Bình Phú đã bắt đầu hoạt động để kịp giao những mẻ mì tươi nhất đến các quán ăn trong ngày.</p>
-            <h3>Quy trình làm mì</h3>
-            <ol>
-                <li><strong>Chọn nguyên liệu:</strong> bột mì thượng hạng, trứng tươi, nước sạch – không chất bảo quản, không hàn the.</li>
-                <li><strong>Nhào và cán bột:</strong> bột được nhào kỹ, cán nhiều lần để sợi mì đạt độ dai giòn.</li>
-                <li><strong>Cắt sợi và chia vắt:</strong> đội ngũ thợ lành nghề chia từng vắt đều tay.</li>
-                <li><strong>Đóng gói:</strong> mì được đóng túi có ghi rõ ngày sản xuất và hướng dẫn bảo quản.</li>
-            </ol>
-            <p>Đó là lý do mì An Ký luôn giữ được hương thơm trứng tự nhiên và độ dai đặc trưng mà khách hàng tin dùng.</p>
-        `
-    },
-    {
-        id: 'phan-biet-mi-soi-nho-va-soi-lon',
-        title: 'Mì sợi nhỏ hay sợi lớn? Chọn đúng loại cho từng món',
-        category: 'cong-thuc',
-        date: '2026-10-30',
-        image: 'img/noodle_3.png',
-        excerpt: 'Mỗi loại sợi mì hợp với một kiểu món ăn khác nhau. Cùng An Ký tìm hiểu để tô mì của bạn ngon trọn vị.',
-        featured: false,
-        content: `
-            <p>An Ký hiện cung cấp hai loại mì vắt chính, cùng mức giá <strong>25 – 35.000đ / 10 vắt</strong>.</p>
-            <h3>Mì vắt sợi nhỏ</h3>
-            <p>Sợi mảnh, dai mềm, giòn nhẹ. Phù hợp cho <strong>mì hoành thánh, mì xá xíu, mì xào giòn</strong> và các món mì nước kiểu Hoa.</p>
-            <h3>Mì vắt sợi lớn</h3>
-            <p>Sợi bản to, mềm, vàng và thơm mùi trứng. Phù hợp cho <strong>mì xào mềm, mì trộn, mì bò kho</strong> và các món cần sợi “ăn” sốt.</p>
-            <h3>Cách dùng và bảo quản</h3>
-            <ul>
-                <li>Luộc trong nước sôi 100°C khoảng 48 giây.</li>
-                <li>Bảo quản bên ngoài 2 ngày kể từ ngày sản xuất, ngăn mát 4 ngày, lâu hơn thì cấp đông.</li>
-            </ul>
-        `
-    },
-    {
-        id: 'xiu-mai-hap-la-hoanh-thanh',
-        title: 'Xíu mại hấp kiểu dimsum với lá hoành thánh',
-        category: 'cong-thuc',
-        date: '2026-10-22',
-        image: 'img/dumpling_6.png',
-        excerpt: 'Món dimsum quen thuộc của nhà hàng Hoa nay có thể làm tại nhà với lá hoành thánh An Ký cỡ 10cm.',
-        featured: false,
-        content: `
-            <p>Xíu mại hấp có lớp vỏ vàng óng ôm lấy phần nhân tôm thịt mọng nước – món dimsum mà ai cũng mê.</p>
-            <h3>Nguyên liệu (20 viên)</h3>
-            <ul>
-                <li>20 lá hoành thánh An Ký cỡ 10cm</li>
-                <li>250g thịt heo xay, 150g tôm băm</li>
-                <li>Nấm đông cô, củ năng, cà rốt bào sợi</li>
-                <li>Dầu hào, dầu mè, tiêu, đường</li>
-            </ul>
-            <h3>Cách làm</h3>
-            <ol>
-                <li>Trộn đều thịt, tôm, nấm, củ năng với gia vị, quết đến khi nhân dẻo.</li>
-                <li>Đặt nhân lên giữa lá, vun mép lá lên quanh nhân, để hở phần trên, ấn nhẹ cho chặt.</li>
-                <li>Rắc cà rốt bào lên mặt, hấp lửa lớn 10–12 phút.</li>
-            </ol>
-            <p>Dùng nóng với tương ớt hoặc xì dầu.</p>
-        `
-    },
-    {
-        id: 'bang-gia-si-cho-nha-hang',
-        title: 'Bảng giá sỉ cho nhà hàng, quán ăn và đại lý',
-        category: 'thong-bao',
-        date: '2026-10-15',
-        image: 'img/product_dumpling_4.jpg',
-        excerpt: 'Cập nhật bảng giá sỉ mì vắt và lá sủi cảo dành cho khách hàng kinh doanh, kèm chính sách giao hàng.',
-        featured: false,
-        content: `
-            <p>An Ký xin gửi đến quý khách hàng kinh doanh bảng giá tham khảo mới nhất:</p>
-            <ul>
-                <li><strong>Mì vắt sợi nhỏ:</strong> 25 – 35.000đ / 10 vắt</li>
-                <li><strong>Mì vắt sợi lớn:</strong> 25 – 35.000đ / 10 vắt</li>
-                <li><strong>Lá sủi cảo / hoành thánh:</strong> 40 – 50.000đ / kg</li>
-            </ul>
-            <p>Giá có thể thay đổi theo số lượng đặt hàng. Nhận sỉ các tỉnh thành lân cận TP.HCM, giao hàng chuyên nghiệp, đóng gói đảm bảo.</p>
-            <p>Đặt hàng nhanh qua Zalo hoặc gọi <strong>0399 288 577</strong>.</p>
-        `
-    }
-];
+const ALL_POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
 
-/* ------------------------- Helper functions ------------------------- */
+/* ------------------------- Sanitizing ------------------------- */
 
-function getSortedPosts() {
-    return POSTS.slice().sort(function (a, b) {
+const INLINE_TAGS = { B: 'strong', STRONG: 'strong', I: 'em', EM: 'em', U: 'u', A: 'a', BR: 'br' };
+
+/** Keeps only safe inline formatting (bold, italic, underline, links, line breaks). */
+function sanitizeInline(html) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html || '';
+    const clean = function (node) {
+        let out = '';
+        node.childNodes.forEach(function (child) {
+            if (child.nodeType === 3) {
+                out += escapeHtml(child.textContent);
+            } else if (child.nodeType === 1) {
+                const tag = INLINE_TAGS[child.tagName];
+                if (child.tagName === 'SCRIPT' || child.tagName === 'STYLE') return;
+                if (tag === 'br') {
+                    out += '<br>';
+                } else if (tag === 'a') {
+                    const href = child.getAttribute('href') || '';
+                    if (/^(https?:|mailto:|tel:|\/|[\w-]+\.html|#)/i.test(href)) {
+                        const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
+                        out += '<a href="' + escapeAttr(href) + '"' + ext + '>' + clean(child) + '</a>';
+                    } else {
+                        out += clean(child);
+                    }
+                } else if (tag) {
+                    out += '<' + tag + '>' + clean(child) + '</' + tag + '>';
+                } else {
+                    // Unknown element: keep its text/children, drop the tag.
+                    out += clean(child);
+                    if (/^(DIV|P|LI)$/.test(child.tagName) && child.nextSibling) out += '<br>';
+                }
+            }
+        });
+        return out;
+    };
+    return clean(tpl.content);
+}
+
+function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function escapeAttr(s) {
+    return escapeHtml(s).replace(/"/g, '&quot;');
+}
+
+/** Only allow relative paths, http(s) and data:image URLs as image sources. */
+function safeSrc(src) {
+    src = String(src || '').trim();
+    if (/^(https?:\/\/|data:image\/|[\w\-./ %]+$)/i.test(src) && !/^javascript:/i.test(src)) return escapeAttr(src);
+    return '';
+}
+
+/* ------------------------- Helpers ------------------------- */
+
+function getSortedPosts(includeDrafts) {
+    return ALL_POSTS.filter(function (p) {
+        return includeDrafts || p.status !== 'draft';
+    }).sort(function (a, b) {
         return new Date(b.date) - new Date(a.date);
     });
 }
 
 function getPostById(id) {
-    return POSTS.find(function (p) { return p.id === id; });
+    return getSortedPosts().find(function (p) { return p.id === id; });
 }
 
 function formatPostDate(dateStr) {
-    const parts = dateStr.split('-');
-    return parts[2] + '/' + parts[1] + '/' + parts[0];
+    const parts = String(dateStr || '').split('-');
+    return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : '';
 }
 
 function postUrl(post) {
@@ -233,18 +95,96 @@ function categoryLabel(category) {
     return POST_CATEGORIES[category] ? POST_CATEGORIES[category].label : category;
 }
 
+/** Excerpt: the admin's short description, or the start of the first paragraph. */
+function postExcerpt(post) {
+    if (post.excerpt) return post.excerpt;
+    const p = (post.blocks || []).find(function (b) { return b.type === 'p' && b.html; });
+    if (!p) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = sanitizeInline(p.html);
+    const text = tmp.textContent.trim();
+    return text.length > 160 ? text.slice(0, 157) + '…' : text;
+}
+
+/* ------------------------- Block rendering ------------------------- */
+
+let galleryCounter = 0;
+
+function renderBlock(block) {
+    switch (block.type) {
+        case 'h1': return '<h2 class="pb-h1">' + sanitizeInline(block.html) + '</h2>';
+        case 'h2': return '<h3 class="pb-h2">' + sanitizeInline(block.html) + '</h3>';
+        case 'h3': return '<h4 class="pb-h3">' + sanitizeInline(block.html) + '</h4>';
+        case 'p': return '<p>' + sanitizeInline(block.html) + '</p>';
+        case 'quote': return '<blockquote class="pb-quote">' + sanitizeInline(block.html) + '</blockquote>';
+        case 'divider': return '<hr class="pb-divider">';
+        case 'list': {
+            const tag = block.ordered ? 'ol' : 'ul';
+            const items = (block.items || []).filter(function (i) { return String(i).trim(); });
+            return '<' + tag + '>' + items.map(function (i) { return '<li>' + sanitizeInline(i) + '</li>'; }).join('') + '</' + tag + '>';
+        }
+        case 'image': {
+            const src = safeSrc(block.src);
+            if (!src) return '';
+            return '<figure class="pb-figure"><img src="' + src + '" alt="' + escapeAttr(block.caption || '') + '" loading="lazy">' +
+                (block.caption ? '<figcaption>' + escapeHtml(block.caption) + '</figcaption>' : '') + '</figure>';
+        }
+        case 'gallery': {
+            const images = (block.images || []).filter(function (img) { return safeSrc(img.src); });
+            if (!images.length) return '';
+            const id = 'pbGallery' + (++galleryCounter);
+            const interval = Math.max(1500, Number(block.interval) || 3500);
+            return `
+                <div id="${id}" class="carousel slide pb-gallery" data-bs-ride="carousel" data-bs-interval="${interval}">
+                    <div class="carousel-indicators">
+                        ${images.map(function (_, i) {
+                            return `<button type="button" data-bs-target="#${id}" data-bs-slide-to="${i}"${i === 0 ? ' class="active" aria-current="true"' : ''} aria-label="Ảnh ${i + 1}"></button>`;
+                        }).join('')}
+                    </div>
+                    <div class="carousel-inner">
+                        ${images.map(function (img, i) {
+                            return `<div class="carousel-item${i === 0 ? ' active' : ''}">
+                                <img src="${safeSrc(img.src)}" alt="${escapeAttr(img.caption || '')}" loading="lazy">
+                                ${img.caption ? '<div class="pb-gallery-caption">' + escapeHtml(img.caption) + '</div>' : ''}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    ${images.length > 1 ? `
+                    <button class="carousel-control-prev" type="button" data-bs-target="#${id}" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#${id}" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>` : ''}
+                </div>`;
+        }
+        default: return '';
+    }
+}
+
+function renderBlocks(blocks) {
+    return (blocks || []).map(renderBlock).join('\n');
+}
+
+/** Starts auto-scrolling of galleries that were inserted after page load. */
+function startGalleries(root) {
+    if (!window.bootstrap || !bootstrap.Carousel) return;
+    (root || document).querySelectorAll('.pb-gallery').forEach(function (el) {
+        if (bootstrap.Carousel.getInstance(el)) return;
+        new bootstrap.Carousel(el, { interval: Number(el.dataset.bsInterval), ride: 'carousel' }).cycle();
+    });
+}
+
+/* ------------------------- List / sidebar ------------------------- */
+
 function renderPostCard(post) {
     return `
-        <div class="col-md-6 post-col" data-category="${post.category}">
+        <div class="col-md-6 post-col" data-category="${escapeAttr(post.category)}">
             <a href="${postUrl(post)}" class="post-card">
                 <div class="post-card-img">
-                    <img src="${post.image}" alt="${post.title}" loading="lazy">
-                    <span class="post-tag post-tag-${post.category}">${categoryLabel(post.category)}</span>
+                    <img src="${safeSrc(post.image)}" alt="${escapeAttr(post.title)}" loading="lazy">
+                    <span class="post-tag post-tag-${escapeAttr(post.category)}">${escapeHtml(categoryLabel(post.category))}</span>
                 </div>
                 <div class="post-card-body">
                     <div class="post-date"><i class="far fa-calendar-alt me-2"></i>${formatPostDate(post.date)}</div>
-                    <h4 class="post-card-title">${post.title}</h4>
-                    <p class="post-card-excerpt">${post.excerpt}</p>
+                    <h4 class="post-card-title">${escapeHtml(post.title)}</h4>
+                    <p class="post-card-excerpt">${escapeHtml(postExcerpt(post))}</p>
                     <span class="post-readmore">Đọc tiếp <i class="fa fa-arrow-right ms-1"></i></span>
                 </div>
             </a>
@@ -260,10 +200,10 @@ function renderFeatured(containerId, excludeId) {
     container.innerHTML = featured.map(function (post) {
         return `
             <a href="${postUrl(post)}" class="featured-item">
-                <img src="${post.image}" alt="${post.title}" loading="lazy">
+                <img src="${safeSrc(post.image)}" alt="${escapeAttr(post.title)}" loading="lazy">
                 <div>
-                    <span class="post-tag-sm post-tag-${post.category}">${categoryLabel(post.category)}</span>
-                    <h6 class="featured-title">${post.title}</h6>
+                    <span class="post-tag-sm post-tag-${escapeAttr(post.category)}">${escapeHtml(categoryLabel(post.category))}</span>
+                    <h6 class="featured-title">${escapeHtml(post.title)}</h6>
                     <small class="text-muted"><i class="far fa-calendar-alt me-1"></i>${formatPostDate(post.date)}</small>
                 </div>
             </a>`;
@@ -273,12 +213,27 @@ function renderFeatured(containerId, excludeId) {
 function renderCategoryLinks(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
+    const posts = getSortedPosts();
     container.innerHTML = Object.keys(POST_CATEGORIES).map(function (key) {
-        const count = POSTS.filter(function (p) { return p.category === key; }).length;
+        const count = posts.filter(function (p) { return p.category === key; }).length;
         return `
             <a href="posts.html?topic=${key}" class="category-link">
                 <span><i class="fa ${POST_CATEGORIES[key].icon} text-primary me-2"></i>${POST_CATEGORIES[key].label}</span>
                 <span class="category-count">${count}</span>
             </a>`;
     }).join('');
+}
+
+/** Full article markup – used by post.html and by the admin preview. */
+function renderArticle(post) {
+    return `
+        <a href="posts.html?topic=${escapeAttr(post.category)}" class="post-tag post-tag-static post-tag-${escapeAttr(post.category)}">${escapeHtml(categoryLabel(post.category))}</a>
+        <h1 class="post-article-title">${escapeHtml(post.title)}</h1>
+        <div class="post-meta">
+            <span><i class="far fa-calendar-alt text-primary me-2"></i>${formatPostDate(post.date)}</span>
+            <span><i class="far fa-user text-primary me-2"></i>An Ký</span>
+        </div>
+        ${post.image ? `<img class="post-article-img" src="${safeSrc(post.image)}" alt="${escapeAttr(post.title)}">` : ''}
+        ${post.excerpt ? `<p class="post-lead">${escapeHtml(post.excerpt)}</p>` : ''}
+        <div class="post-content">${renderBlocks(post.blocks)}</div>`;
 }
