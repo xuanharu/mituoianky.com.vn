@@ -46,6 +46,36 @@ window.POSTS = [
       {
         "type": "p",
         "html": "Liên hệ ngay <strong>0399 288 577</strong> để giữ suất giao sớm nhất!"
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-1.jpg",
+            "caption": "LAsd"
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-2.jpg",
+            "caption": "fnewfh"
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-3.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-4.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-5.jpg",
+            "caption": ""
+          }
+        ]
       }
     ]
   },
