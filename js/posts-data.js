@@ -23,7 +23,6 @@ window.POSTS = [
         "ordered": false,
         "items": [
           "Đặt từ <strong>50 vắt</strong> mì vắt sợi nhỏ hoặc sợi lớn: tặng thêm <strong>5 vắt</strong> cùng loại.",
-          "Đặt từ <strong>100 vắt</strong>: tặng thêm <strong>12 vắt</strong> và miễn phí giao hàng nội thành TP.HCM.",
           "Áp dụng cho cả đơn đặt qua Zalo và điện thoại."
         ]
       },
