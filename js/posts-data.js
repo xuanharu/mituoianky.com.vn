@@ -315,5 +315,80 @@ window.POSTS = [
         "html": "Đặt hàng nhanh qua Zalo hoặc gọi <strong>0399 288 577</strong>."
       }
     ]
+  },
+  {
+    "id": "hallo",
+    "title": "Hallo",
+    "category": "thong-bao",
+    "date": "2026-12-07",
+    "image": "img/posts/hallo-mxd0a9lk-1.jpg",
+    "excerpt": "",
+    "featured": false,
+    "status": "published",
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Đây là nội dung thử nghiệm"
+      },
+      {
+        "type": "h1",
+        "html": "Thử nghiệm 1"
+      },
+      {
+        "type": "p",
+        "html": "Nội dung này là nội dung thử nghiệm"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Thử nghiệm 1",
+          "Thử nghiệm 2",
+          "Thử nghiệm 3"
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Thử nghiệm",
+          "Thử nghiệm",
+          "Thử nghiệm"
+        ]
+      },
+      {
+        "type": "quote",
+        "html": "Đây là nội dung mẫu"
+      },
+      {
+        "type": "p",
+        "html": "Thử nghiệm hình ảnh"
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/hallo-mxd0a9lk-2.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/hallo-mxd0a9lk-3.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/hallo-mxd0a9lk-4.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/hallo-mxd0a9lk-5.jpg",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "type": "divider"
+      }
+    ]
   }
 ];
