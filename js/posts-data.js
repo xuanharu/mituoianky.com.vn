@@ -324,7 +324,7 @@ window.POSTS = [
     "image": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
     "excerpt": "",
     "featured": false,
-    "status": "draft",
+    "status": "published",
     "blocks": [
       {
         "type": "p",
