@@ -1,6 +1,44 @@
 /* File này được tạo tự động bởi trang quản trị (admin.html). Không cần sửa tay. */
 window.POSTS = [
   {
+    "id": "uu-dai-thang-12-mi-vat",
+    "title": "",
+    "category": "thong-bao",
+    "date": "2026-12-02",
+    "image": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
+    "excerpt": "Từ 01/12 đến 31/12, khách sỉ đặt từ 50 vắt mì sợi nhỏ hoặc sợi lớn sẽ được tặng thêm 5 vắt cùng loại.",
+    "featured": true,
+    "status": "published",
+    "blocks": [
+      {
+        "type": "h2",
+        "html": "Giá tham khảo"
+      },
+      {
+        "type": "p",
+        "html": "Mì vắt sợi nhỏ và sợi lớn: <strong>25 – 35.000đ / 10 vắt</strong> tùy số lượng. Sợi mì dai mềm, giòn nhẹ, thơm mùi trứng, nói không với các chất phụ gia gây hại đến sức khoẻ người tiêu dùng . "
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-2.jpg",
+            "caption": "fnewfh"
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-3.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "cach-lam-sui-cao-nuoc-tom-thit",
     "title": "Cách làm sủi cảo nước tôm thịt chuẩn vị tại nhà",
     "category": "cong-thuc",
@@ -22,7 +60,7 @@ window.POSTS = [
         "type": "list",
         "ordered": false,
         "items": [
-          "300g lá sủi cảo An Ký (cỡ 8cm)",
+          "300g lá sủi cảo An Ký (cỡ 10 cm)",
           "200g tôm tươi, bóc vỏ, băm nhỏ",
           "200g thịt heo xay (nạc dăm)",
           "3 cây nấm mèo, 1 củ hành tím, hành lá",
@@ -47,11 +85,37 @@ window.POSTS = [
       {
         "type": "image",
         "src": "img/dumpling_6.png",
-        "caption": "Lá sủi cảo cỡ 10cm cũng rất hợp để làm xíu mại hấp"
+        "caption": "Lá sủi cảo cỡ 7cm cũng rất hợp để làm xíu mại hấp"
       },
       {
         "type": "quote",
-        "html": "<strong>Mẹo nhỏ:</strong> Lá sủi cảo An Ký có 3 kích cỡ 7, 8 và 10cm. Cỡ 8cm là vừa nhất cho sủi cảo nước, cỡ 10cm phù hợp làm há cảo chiên."
+        "html": "<strong>Mẹo nhỏ:</strong> Lá sủi cảo An Ký có 3 kích cỡ 7, 8 và 10cm. 7cm phù hợp các món hấp như điểm tâm dimsum .Cỡ 8cm là vừa nhất cho hoành thánh nước cùng mì sợi  , cỡ 10cm phù hợp làm sũi nước sũi cảo chiên."
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/cach-lam-sui-cao-nuoc-tom-thit-mxe6co3k-2.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/cach-lam-sui-cao-nuoc-tom-thit-mxe6co3k-3.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/cach-lam-sui-cao-nuoc-tom-thit-mxe6co3k-4.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/cach-lam-sui-cao-nuoc-tom-thit-mxe6co3k-5.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/cach-lam-sui-cao-nuoc-tom-thit-mxe6co3k-6.jpg",
+            "caption": ""
+          }
+        ]
       }
     ]
   },
@@ -77,9 +141,9 @@ window.POSTS = [
         "type": "list",
         "ordered": false,
         "items": [
-          "<strong>7cm:</strong> hoành thánh nhỏ, ăn kèm mì vắt.",
-          "<strong>8cm:</strong> sủi cảo nước, sủi cảo hấp.",
-          "<strong>10cm:</strong> há cảo chiên, xíu mại, các món dimsum lớn."
+          "<strong>7cm:</strong> dùng làm xíu mại hấp các món dimsum",
+          "<strong>8cm:</strong> làm hoành thánh và dùng chung với mì sợi.",
+          "<strong>10cm:</strong> làm sũi cảo nước sũi cảo chiên"
         ]
       },
       {
@@ -212,7 +276,7 @@ window.POSTS = [
       },
       {
         "type": "p",
-        "html": "Sợi mảnh, dai mềm, giòn nhẹ. Phù hợp cho <strong>mì hoành thánh, mì xá xíu, mì xào giòn</strong> và các món mì nước kiểu Hoa."
+        "html": "Sợi mảnh, dai mềm, giòn nhẹ. Phù hợp cho <strong>mì hoành thánh, mì xá xíu, </strong>và các món mì nước kiểu Hoa."
       },
       {
         "type": "h2",
@@ -220,7 +284,7 @@ window.POSTS = [
       },
       {
         "type": "p",
-        "html": "Sợi bản to, mềm, vàng và thơm mùi trứng. Phù hợp cho <strong>mì xào mềm, mì trộn, mì bò kho</strong> và các món cần sợi “ăn” sốt."
+        "html": "Sợi bản to, mềm, vàng và thơm mùi trứng. Phù hợp cho <strong>mì xào mềm , mì trộn, mì bò kho</strong> và các món cần sợi “ăn” sốt."
       },
       {
         "type": "h2",
@@ -258,7 +322,7 @@ window.POSTS = [
         "type": "list",
         "ordered": false,
         "items": [
-          "20 lá hoành thánh An Ký cỡ 10cm",
+          "20 lá hoành thánh An Ký cỡ 7cm",
           "250g thịt heo xay, 150g tôm băm",
           "Nấm đông cô, củ năng, cà rốt bào sợi",
           "Dầu hào, dầu mè, tiêu, đường"
@@ -313,40 +377,17 @@ window.POSTS = [
       {
         "type": "p",
         "html": "Đặt hàng nhanh qua Zalo hoặc gọi <strong>0399 288 577</strong>."
-      }
-    ]
-  },
-  {
-    "id": "day-la-ban-nhap-thu-nghiem",
-    "title": "Đây là bản nháp thử nghiệm",
-    "category": "thong-bao",
-    "date": "2026-12-08",
-    "image": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
-    "excerpt": "",
-    "featured": false,
-    "status": "published",
-    "blocks": [
-      {
-        "type": "p",
-        "html": "Đây là bản nháp thử nghiệm"
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          "Đề mục thử nghiệm"
-        ]
       },
       {
         "type": "gallery",
         "interval": 3500,
         "images": [
           {
-            "src": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
+            "src": "img/posts/bang-gia-si-cho-nha-hang-mxe6co3k-7.jpg",
             "caption": ""
           },
           {
-            "src": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
+            "src": "img/posts/bang-gia-si-cho-nha-hang-mxe6co3k-8.jpg",
             "caption": ""
           }
         ]
