@@ -255,6 +255,10 @@ window.POSTS = [
           {
             "src": "img/noodle_3.png",
             "caption": "Mì sợi nhỏ và sợi lớn thành phẩm"
+          },
+          {
+            "src": "img/posts/mot-ngay-tai-xuong-mi-an-ky-mxe7f140-1.jpg",
+            "caption": ""
           }
         ]
       },
@@ -266,10 +270,10 @@ window.POSTS = [
         "type": "list",
         "ordered": true,
         "items": [
-          "<strong>Chọn nguyên liệu:</strong> bột mì thượng hạng, trứng tươi, nước sạch – không chất bảo quản, không hàn the.",
+          "<strong>Chọn nguyên liệu:</strong> bột mì thượng hạng, trứng tươi, nước sạch . Nói không với các chất phụ gia gây hại đến sức khoẻ người tiêu dùng .",
           "<strong>Nhào và cán bột:</strong> bột được nhào kỹ, cán nhiều lần để sợi mì đạt độ dai giòn.",
           "<strong>Cắt sợi và chia vắt:</strong> đội ngũ thợ lành nghề chia từng vắt đều tay.",
-          "<strong>Đóng gói:</strong> mì được đóng túi có ghi rõ ngày sản xuất và hướng dẫn bảo quản."
+          "<strong>Đóng gói:</strong> mì được đóng túi bao bì in cơ sở rõ ràng và có hướng dẫn bảo quản."
         ]
       },
       {
