@@ -315,5 +315,42 @@ window.POSTS = [
         "html": "Đặt hàng nhanh qua Zalo hoặc gọi <strong>0399 288 577</strong>."
       }
     ]
+  },
+  {
+    "id": "day-la-ban-nhap-thu-nghiem",
+    "title": "Đây là bản nháp thử nghiệm",
+    "category": "thong-bao",
+    "date": "2026-12-08",
+    "image": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
+    "excerpt": "",
+    "featured": false,
+    "status": "draft",
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Đây là bản nháp thử nghiệm"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Đề mục thử nghiệm"
+        ]
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/day-la-ban-nhap-thu-nghiem-mxe60l9a-1.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    ]
   }
 ];
