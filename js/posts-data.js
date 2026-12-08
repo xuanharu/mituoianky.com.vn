@@ -165,6 +165,16 @@ window.POSTS = [
       {
         "type": "p",
         "html": "Giá bán: <strong>40 – 50.000đ / kg</strong>, nhận đơn sỉ và lẻ. Liên hệ để nhận mẫu thử cho quán của bạn."
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/ra-mat-la-sui-cao-3-kich-co-mxe72veu-1.jpg",
+            "caption": ""
+          }
+        ]
       }
     ]
   },
