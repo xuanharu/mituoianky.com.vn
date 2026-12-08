@@ -315,53 +315,5 @@ window.POSTS = [
         "html": "Đặt hàng nhanh qua Zalo hoặc gọi <strong>0399 288 577</strong>."
       }
     ]
-  },
-  {
-    "id": "ban-nhap-mau",
-    "title": "Bản nháp mẫu",
-    "category": "su-kien",
-    "date": "2026-12-08",
-    "image": "img/posts/ban-nhap-mau-mxe9xief-1.jpg",
-    "excerpt": "Nếu mình không biết ghi gì thì mình bỏ trống mô tả ngắn hui ahihi. \n\nBên dưới là link dẫn đến bài viết, nó sẽ chính là tiêu đề cô đặt luôn ạ",
-    "featured": true,
-    "status": "published",
-    "blocks": [
-      {
-        "type": "p",
-        "html": "Bản nháp mẫu"
-      },
-      {
-        "type": "h1",
-        "html": "Bản nháp mẫu"
-      },
-      {
-        "type": "p",
-        "html": "Đây là gương mặt một người sau khi vào xưởng mì An Ký"
-      },
-      {
-        "type": "image",
-        "src": "img/posts/ban-nhap-mau-mxe9xief-1.jpg",
-        "caption": "Mặt lấm lem ahihi"
-      },
-      {
-        "type": "divider"
-      },
-      {
-        "type": "list",
-        "ordered": false,
-        "items": [
-          "Bản nháp 1",
-          "Bản nháp 2"
-        ]
-      },
-      {
-        "type": "h3",
-        "html": "Thử sử dụng thêm tính năng"
-      },
-      {
-        "type": "quote",
-        "html": "Gương mặt đờ đẫn"
-      }
-    ]
   }
 ];
