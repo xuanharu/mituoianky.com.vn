@@ -2,7 +2,7 @@
 window.POSTS = [
   {
     "id": "uu-dai-thang-12-mi-vat",
-    "title": "",
+    "title": "Sản phẩm bên An Ký sẽ ưu đãi giá tuỳ theo nhu cầu của khách hàng ",
     "category": "thong-bao",
     "date": "2026-12-02",
     "image": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
@@ -32,6 +32,18 @@ window.POSTS = [
           },
           {
             "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6z99z-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6z99z-2.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6z99z-3.jpg",
             "caption": ""
           }
         ]
