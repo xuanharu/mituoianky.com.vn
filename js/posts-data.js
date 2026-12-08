@@ -6,7 +6,7 @@ window.POSTS = [
     "category": "thong-bao",
     "date": "2026-12-02",
     "image": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
-    "excerpt": "Từ 01/12 đến 31/12, khách sỉ đặt từ 50 vắt mì sợi nhỏ hoặc sợi lớn sẽ được tặng thêm 5 vắt cùng loại.",
+    "excerpt": "",
     "featured": true,
     "status": "published",
     "blocks": [
