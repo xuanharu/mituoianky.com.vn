@@ -323,6 +323,24 @@ window.POSTS = [
           "Luộc trong nước sôi 100°C khoảng 48 giây.",
           "Bảo quản bên ngoài 2 ngày kể từ ngày sản xuất, ngăn mát 4 ngày, lâu hơn thì cấp đông."
         ]
+      },
+      {
+        "type": "gallery",
+        "interval": 3500,
+        "images": [
+          {
+            "src": "img/posts/phan-biet-mi-soi-nho-va-soi-lon-mxe8myoc-1.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/phan-biet-mi-soi-nho-va-soi-lon-mxe8myoc-2.jpg",
+            "caption": ""
+          },
+          {
+            "src": "img/posts/phan-biet-mi-soi-nho-va-soi-lon-mxe8myoc-3.jpg",
+            "caption": ""
+          }
+        ]
       }
     ]
   },
