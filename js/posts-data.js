@@ -433,5 +433,76 @@ window.POSTS = [
         ]
       }
     ]
+  },
+  {
+    "id": "cach-lam-to-my-thom-ngon-tai-nha",
+    "title": "Cách làm tô mỳ thơm ngon tại nhà",
+    "category": "thong-bao",
+    "date": "2026-12-09",
+    "image": "img/posts/cach-lam-to-my-thom-ngon-tai-nha-mxfnaag3-1.jpg",
+    "excerpt": "",
+    "featured": false,
+    "status": "draft",
+    "blocks": [
+      {
+        "type": "p",
+        "html": "Để sợi mì dai ngon, không bị bở hay dính bết từ lúc luộc đến khi chế biến thành món hoàn chỉnh, bạn thực hiện theo quy trình chuẩn dưới đây (áp dụng tốt cho các loại mì tươi hoành thánh)."
+      },
+      {
+        "type": "h1",
+        "html": "Chuẩn bị nguyên liệu"
+      },
+      {
+        "type": "p",
+        "html": "Dưới đây là phần nội dung gợi ý cho mục Chuẩn bị nguyên liệu (khẩu phần 2–4 tô)"
+      },
+      {
+        "type": "h2",
+        "html": "Phần chính (Mì và nước dùng)"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Mì tươi hoành thánh: 160g – 320g (khoảng 4-8 vắt mì sợi nhỏ hoặc sợi dẹt An Ký tùy sở thích).",
+          "Xương ống heo (hoặc xương gà): 500g (dùng để hầm lấy độ ngọt thanh tự nhiên cho nước dùng).",
+          "Tôm khô: 20g (giúp nước dùng dậy mùi thơm đặc trưng).",
+          "Củ cải trắng &amp; hành tây: Mỗi loại 1 củ nhỏ (tạo độ ngọt dịu và giúp nước dùng trong hơn)."
+        ]
+      },
+      {
+        "type": "h2",
+        "html": "Hướng dẫn luộc mì (mì nước)"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Đun nước sôi bùng trên lửa lớn, thêm một nhúm muối nhỏ (và vài giọt dầu ăn)",
+          "Dùng tay nhẹ nhàng rũ tơi các vắt mì để loại bỏ bớt lớp bột áo bên ngoài giúp nước dùng hoặc nước luộc không bị đục và nhớt.",
+          "Thả mì vào khi nước đang sôi mạnh, dùng đũa khuấy nhẹ ngay trong 10 giây đầu để sợi mì tơi đều, không vón cục. ",
+          "Luộc trong nước sôi mạnh trong vòng 48 giây",
+          "Vớt nhanh mì ra rổ, xả ngay dưới vòi nước lạnh hoặc ngâm vào tô nước đá khoảng 15–20 giây để hãm nhiệt, ngừng quá trình chín tiếp và giúp sợi mì săn chắc lại.",
+          "Xóc thật ráo nước, sau đó trộn ngay vào mì 1 thìa cà phê dầu ăn (hoặc dầu hành phi/dầu mè) để các sợi bóng mượt, tơi rời và không bị dính chùm trong lúc chờ nấu.",
+          "Đun sôi phần nước dùng đã nêm nếm đậm đà. Xếp mì vào tô cùng các loại topping (thịt, tôm, rau cải...), sau đó chan nước dùng đang sôi ngập mặt mì và thưởng thức ngay."
+        ]
+      },
+      {
+        "type": "h2",
+        "html": "Hướng dẫn làm mì xào"
+      },
+      {
+        "type": "p",
+        "html": "Xào chín các nguyên liệu (thịt, hải sản, rau củ) và pha sẵn nước sốt trước. Cho mì vào chảo sau cùng trên lửa lớn, đảo nhanh tay cùng nước sốt trong 1–2 phút cho sợi mì áo đều gia vị rồi tắt bếp."
+      },
+      {
+        "type": "h2",
+        "html": "Hướng dẫn làm mì trộn"
+      },
+      {
+        "type": "p",
+        "html": "Cho mì vào tô khi còn hơi ấm (hoặc trụng sơ lại nước sôi 5 giây nếu mì đã nguội), rưới nước sốt trộn đều tay từ dưới lên trên trước khi xếp topping."
+      }
+    ]
   }
 ];
