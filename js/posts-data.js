@@ -437,50 +437,5 @@ window.POSTS = [
         ]
       }
     ]
-  },
-  {
-    "id": "mi-tuoi-an-ky-dat-chuan-kiem-dinh",
-    "title": "Mì tươi An Ký đạt chuẩn kiểm định",
-    "category": "cong-thuc",
-    "date": "2026-12-09",
-    "image": "img/posts/mi-tuoi-an-ky-dat-chuan-kiem-dinh-mxfix0nj-1.jpg",
-    "excerpt": "",
-    "featured": false,
-    "status": "draft",
-    "blocks": [
-      {
-        "type": "p",
-        "html": "Mì tươi An Ký xuất sắc đạt được giải thưởng Mì tươi xuất sắc nhất năm và kiểm định ABC sau 10 năm làm nghề. Đây là 1 trong những thành tựu lớn nhất trong năm 2026 của chúng tôi, tạo nên uy tín và đảm bảo chất lượng sản phẩm."
-      },
-      {
-        "type": "h1",
-        "html": "Kiểm định ABC"
-      },
-      {
-        "type": "p",
-        "html": "Kiểm định ABC là một trong những kiểm định uy tín hàng đầu Việt Nam."
-      },
-      {
-        "type": "p",
-        "html": "Đây là thông tin về <a href=\"https://qlcl.vn/\" target=\"_blank\" rel=\"noopener\">kiểm định ABC</a>."
-      },
-      {
-        "type": "divider"
-      },
-      {
-        "type": "gallery",
-        "interval": 3500,
-        "images": [
-          {
-            "src": "img/posts/mi-tuoi-an-ky-dat-chuan-kiem-dinh-mxfix0nj-2.jpg",
-            "caption": ""
-          },
-          {
-            "src": "img/posts/mi-tuoi-an-ky-dat-chuan-kiem-dinh-mxfix0nj-3.jpg",
-            "caption": ""
-          }
-        ]
-      }
-    ]
   }
 ];
