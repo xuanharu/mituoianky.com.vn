@@ -446,7 +446,7 @@ window.POSTS = [
     "image": "img/posts/mi-tuoi-an-ky-dat-chuan-kiem-dinh-mxfix0nj-1.jpg",
     "excerpt": "",
     "featured": false,
-    "status": "published",
+    "status": "draft",
     "blocks": [
       {
         "type": "p",
