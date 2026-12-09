@@ -45,6 +45,10 @@ window.POSTS = [
           {
             "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6z99z-3.jpg",
             "caption": ""
+          },
+          {
+            "src": "img/posts/uu-dai-thang-12-mi-vat-mxfldkcu-1.jpg",
+            "caption": ""
           }
         ]
       }
