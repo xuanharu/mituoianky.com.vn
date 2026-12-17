@@ -437,12 +437,12 @@ window.POSTS = [
   {
     "id": "cach-lam-to-my-thom-ngon-tai-nha",
     "title": "Cách làm tô mỳ thơm ngon tại nhà",
-    "category": "thong-bao",
+    "category": "cong-thuc",
     "date": "2026-12-09",
     "image": "img/posts/cach-lam-to-my-thom-ngon-tai-nha-mxfnaag3-1.jpg",
     "excerpt": "",
     "featured": false,
-    "status": "draft",
+    "status": "published",
     "blocks": [
       {
         "type": "p",
@@ -475,6 +475,11 @@ window.POSTS = [
         "html": "Hướng dẫn luộc mì (mì nước)"
       },
       {
+        "type": "image",
+        "src": "img/posts/cach-lam-to-my-thom-ngon-tai-nha-mxr4sd7c-1.jpg",
+        "caption": "Món mì nước cùng nước dùng thơm ngon trông cực kỳ đẹp mắt"
+      },
+      {
         "type": "list",
         "ordered": true,
         "items": [
@@ -492,6 +497,11 @@ window.POSTS = [
         "html": "Hướng dẫn làm mì xào"
       },
       {
+        "type": "image",
+        "src": "img/posts/cach-lam-to-my-thom-ngon-tai-nha-mxr4sd7c-2.jpg",
+        "caption": "Đĩa mì xào thơm ngon cùng cách làm cực đơn giản"
+      },
+      {
         "type": "p",
         "html": "Xào chín các nguyên liệu (thịt, hải sản, rau củ) và pha sẵn nước sốt trước. Cho mì vào chảo sau cùng trên lửa lớn, đảo nhanh tay cùng nước sốt trong 1–2 phút cho sợi mì áo đều gia vị rồi tắt bếp."
       },
@@ -502,6 +512,11 @@ window.POSTS = [
       {
         "type": "p",
         "html": "Cho mì vào tô khi còn hơi ấm (hoặc trụng sơ lại nước sôi 5 giây nếu mì đã nguội), rưới nước sốt trộn đều tay từ dưới lên trên trước khi xếp topping."
+      },
+      {
+        "type": "image",
+        "src": "img/posts/cach-lam-to-my-thom-ngon-tai-nha-mxr4sd7c-3.jpg",
+        "caption": "Bữa ăn dinh dưỡng và ngon miệng cùng cả gia đình đã sẵn sàng! "
       }
     ]
   }
