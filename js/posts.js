@@ -11,6 +11,10 @@ const POST_CATEGORIES = {
     'cong-thuc': { label: 'Công thức', icon: 'fa-utensils' }
 };
 
+const SITE_URL = 'https://mituoianky.com.vn/';
+const SHARE_DIR = 'bai-viet';
+const DEFAULT_SHARE_IMAGE = 'img/banner_5.jpg';
+
 const ALL_POSTS = Array.isArray(window.POSTS) ? window.POSTS : [];
 
 /* ------------------------- Sanitizing ------------------------- */
@@ -89,6 +93,11 @@ function formatPostDate(dateStr) {
 
 function postUrl(post) {
     return 'post.html?id=' + encodeURIComponent(post.id);
+}
+
+/** Address to share: a small static page with the post's own title and picture (see renderSharePage). */
+function sharePath(post) {
+    return SHARE_DIR + '/' + encodeURIComponent(post.id) + '.html';
 }
 
 function categoryLabel(category) {
@@ -173,8 +182,6 @@ function startGalleries(root) {
 
 /* ------------------------- Copy as plain text ------------------------- */
 
-const SITE_URL = 'https://mituoianky.com.vn/';
-
 function htmlToText(html) {
     const tmp = document.createElement('div');
     tmp.innerHTML = sanitizeInline(html).replace(/<br>/g, '\n');
@@ -193,7 +200,7 @@ function postToText(post) {
             parts.push(htmlToText(block.html));
         }
     });
-    parts.push('Xem thêm: ' + SITE_URL + postUrl(post));
+    parts.push('Xem thêm: ' + SITE_URL + sharePath(post));
     return parts.map(function (t) { return String(t || '').trim(); }).filter(Boolean).join('\n\n');
 }
 
@@ -213,6 +220,43 @@ async function copyText(text) {
         area.remove();
         return ok;
     }
+}
+
+/* ------------------------- Share pages ------------------------- */
+
+/**
+ * Static page for Facebook, Zalo… – they do not run JavaScript, so the title and
+ * picture must be in the HTML. Visitors are sent straight on to post.html.
+ * Written to bai-viet/<id>.html by the admin page when publishing.
+ */
+function renderSharePage(post) {
+    const title = escapeAttr(String(post.title || '').trim());
+    const desc = escapeAttr(postExcerpt(post).trim());
+    const url = escapeAttr(SITE_URL + sharePath(post));
+    const image = escapeAttr(new URL(post.image || DEFAULT_SHARE_IMAGE, SITE_URL).href);
+    const target = '../' + postUrl(post);
+    return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>${title} | Mì tươi An Ký</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="${desc}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mì tươi An Ký">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:url" content="${url}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${desc}">
+    <meta property="og:image" content="${image}">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>location.replace('${target.replace(/'/g, '%27')}');</script>
+</head>
+<body>
+    <a href="${escapeAttr(target)}">${title}</a>
+</body>
+</html>
+`;
 }
 
 /* ------------------------- List / sidebar ------------------------- */

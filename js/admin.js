@@ -249,6 +249,38 @@
         }
     }
 
+    /** Share pages (bai-viet/<id>.html) of all published posts. */
+    function sharePages(list) {
+        return list.filter((p) => p.status !== 'draft').map((p) => ({ path: sharePath(p), html: renderSharePage(p) }));
+    }
+
+    async function gitBlobSha(text) {
+        if (!(window.crypto && crypto.subtle)) return null;
+        const body = new TextEncoder().encode(text);
+        const head = new TextEncoder().encode('blob ' + body.length + '\0');
+        const all = new Uint8Array(head.length + body.length);
+        all.set(head);
+        all.set(body, head.length);
+        const hash = await crypto.subtle.digest('SHA-1', all);
+        return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    /** Uploads only the share pages that are new or different from those on GitHub. */
+    async function publishSharePages(list) {
+        let existing = [];
+        try {
+            existing = await ghApi('contents/' + SHARE_DIR + '?ref=' + encodeURIComponent(gh.branch));
+        } catch (e) {
+            if (e.status !== 404) throw e;
+        }
+        const shas = new Map(existing.map((f) => [f.path, f.sha]));
+        for (const page of sharePages(list)) {
+            const sha = shas.get(page.path);
+            if (sha && sha === await gitBlobSha(page.html)) continue;
+            await putFile(page.path, utf8ToB64(page.html), 'Cập nhật trang chia sẻ: ' + page.path, sha);
+        }
+    }
+
     async function putFile(path, b64, message, sha) {
         const body = { message: message, content: b64, branch: gh.branch };
         if (sha) body.sha = sha;
@@ -292,7 +324,7 @@
             const res = await fetch('/api/publish', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ data: serialize(out), images: images, message: 'Cập nhật bài viết từ trang quản trị' })
+                body: JSON.stringify({ data: serialize(out), images: images, pages: sharePages(out), message: 'Cập nhật bài viết từ trang quản trị' })
             });
             const r = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(r.error || ('Lỗi máy chủ (' + res.status + ')'));
@@ -361,7 +393,11 @@
             }
             applyUploaded();
 
-            // 2. Write the posts data file
+            // 2. Write the share pages (title + picture for Facebook, Zalo…)
+            progress('Đang tạo trang chia sẻ…');
+            await publishSharePages(posts);
+
+            // 3. Write the posts data file
             progress('Đang lưu bài viết…');
             const res = await putFile(DATA_PATH, utf8ToB64(serialize(posts)), 'Cập nhật bài viết từ trang quản trị', meta.sha);
             remoteSha = res.content.sha;

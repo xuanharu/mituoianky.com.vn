@@ -3,6 +3,13 @@
 
 <head>
     <meta charset="utf-8">
+    <script>
+        // A post whose share page (bai-viet/<id>.html) does not exist yet: open the post itself
+        (function () {
+            const m = location.pathname.match(/^\/bai-viet\/([^\/]+)\.html$/);
+            if (m) location.replace('/post.html?id=' + m[1]);
+        })();
+    </script>
     <base href="/">
     <title>Không tìm thấy trang | Mì tươi An Ký</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">

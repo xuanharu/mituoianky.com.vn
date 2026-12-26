@@ -99,6 +99,7 @@
                 <div class="col-lg-8">
                     <div class="row g-4" id="postList"></div>
                     <p class="text-center text-muted py-5 d-none" id="postEmpty">Chưa có bài viết nào trong chủ đề này.</p>
+                    <nav class="post-pagination d-none" id="postPagination" aria-label="Phân trang bài viết"></nav>
                 </div>
 
                 <!-- Sidebar -->
@@ -177,38 +178,75 @@
     <script src="js/posts.js"></script>
     <script>
         (function() {
+            const POSTS_PER_PAGE = 10;
             const list = document.getElementById('postList');
             const empty = document.getElementById('postEmpty');
+            const pagination = document.getElementById('postPagination');
+            const filters = document.querySelector('.post-filters');
             const buttons = document.querySelectorAll('.btn-filter');
 
-            list.innerHTML = getSortedPosts().map(renderPostCard).join('');
             renderFeatured('featuredPosts');
 
-            function applyFilter(filter) {
-                let visible = 0;
-                list.querySelectorAll('.post-col').forEach(function(col) {
-                    const show = filter === 'all' || col.dataset.category === filter;
-                    col.classList.toggle('d-none', !show);
-                    if (show) visible++;
+            function pageUrl(filter, page) {
+                const params = new URLSearchParams();
+                if (filter !== 'all') params.set('topic', filter);
+                if (page > 1) params.set('page', page);
+                const query = params.toString();
+                return 'posts.html' + (query ? '?' + query : '');
+            }
+
+            function pageLink(filter, page, label, ariaLabel, isCurrent) {
+                return `<a href="${pageUrl(filter, page)}" class="page-btn${isCurrent ? ' active' : ''}" aria-label="${ariaLabel}"${isCurrent ? ' aria-current="page"' : ''}>${label}</a>`;
+            }
+
+            function renderPagination(filter, page, totalPages) {
+                pagination.classList.toggle('d-none', totalPages <= 1);
+                let html = '';
+                if (page > 1) html += pageLink(filter, page - 1, '<i class="fa fa-chevron-left"></i>', 'Trang trước');
+                for (let i = 1; i <= totalPages; i++) html += pageLink(filter, i, i, 'Trang ' + i, i === page);
+                if (page < totalPages) html += pageLink(filter, page + 1, '<i class="fa fa-chevron-right"></i>', 'Trang sau');
+                pagination.innerHTML = html;
+            }
+
+            // Shows the topic and page given in the URL, e.g. posts.html?topic=cong-thuc&page=2
+            function render() {
+                const params = new URLSearchParams(location.search);
+                const topic = params.get('topic');
+                const filter = topic && POST_CATEGORIES[topic] ? topic : 'all';
+                const posts = getSortedPosts().filter(function(p) {
+                    return filter === 'all' || p.category === filter;
                 });
-                empty.classList.toggle('d-none', visible > 0);
+                const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+                const page = Math.min(Math.max(parseInt(params.get('page'), 10) || 1, 1), totalPages);
+                const start = (page - 1) * POSTS_PER_PAGE;
+
+                list.innerHTML = posts.slice(start, start + POSTS_PER_PAGE).map(renderPostCard).join('');
+                empty.classList.toggle('d-none', posts.length > 0);
                 buttons.forEach(function(b) {
                     b.classList.toggle('active', b.dataset.filter === filter);
                 });
+                renderPagination(filter, page, totalPages);
             }
 
             buttons.forEach(function(btn) {
                 btn.addEventListener('click', function() {
-                    const filter = btn.dataset.filter;
-                    applyFilter(filter);
-                    const url = filter === 'all' ? 'posts.html' : 'posts.html?topic=' + filter;
-                    history.replaceState(null, '', url);
+                    history.replaceState(null, '', pageUrl(btn.dataset.filter, 1));
+                    render();
                 });
             });
 
-            // Support links like posts.html?topic=cong-thuc
-            const topic = new URLSearchParams(location.search).get('topic');
-            applyFilter(topic && POST_CATEGORIES[topic] ? topic : 'all');
+            pagination.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                e.preventDefault();
+                history.pushState(null, '', link.getAttribute('href'));
+                render();
+                // Back to the top of the list, below the sticky menu
+                window.scrollTo({ top: filters.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+            });
+
+            window.addEventListener('popstate', render);
+            render();
         })();
     </script>
 </body>

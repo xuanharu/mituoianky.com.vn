@@ -8,6 +8,10 @@
     <meta content="mì vắt, hoành thánh, sủi cảo, An Ký, công thức, thông báo, sự kiện" name="keywords">
     <meta content="Thông báo, sự kiện và công thức nấu ăn với mì vắt, lá hoành thánh, lá sủi cảo An Ký." name="description">
 
+    <!-- Fallback picture for old post.html?id=… links; each post has its own in bai-viet/ -->
+    <meta property="og:site_name" content="Mì tươi An Ký">
+    <meta property="og:image" content="https://mituoianky.com.vn/img/banner_5.jpg">
+
     <link rel="icon" type="image/png" href="img/brand_logo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,6 +192,15 @@
                 return;
             }
 
+            // Show the shareable address, so a link copied from the address bar has the post's picture.
+            // <base> keeps the page's relative links and images working under the new address.
+            if (/^https?:$/.test(location.protocol)) {
+                const base = document.createElement('base');
+                base.href = new URL('.', location.href).href;
+                document.head.prepend(base);
+                history.replaceState(null, '', sharePath(post));
+            }
+
             document.title = post.title + ' | Mì tươi An Ký';
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) metaDesc.setAttribute('content', postExcerpt(post));
@@ -197,7 +210,7 @@
                 <div class="post-share">
                     <span class="fw-semibold me-2">Chia sẻ:</span>
                     <a class="btn btn-square btn-primary rounded-circle" target="_blank" rel="noopener"
-                       href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}"><i class="fab fa-facebook-f"></i></a>
+                       href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL + sharePath(post))}"><i class="fab fa-facebook-f"></i></a>
                     <button type="button" class="btn btn-primary rounded-pill px-3" id="btnCopyPost" aria-live="polite"><i class="fa fa-copy me-2"></i><span>Sao chép bài viết</span></button>
                 </div>`;
 

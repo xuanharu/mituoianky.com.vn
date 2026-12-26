@@ -19,6 +19,7 @@ const ORIGIN = 'http://localhost:' + PORT;
 const DATA_PATH = 'js/posts-data.js';
 const DATA_HEADER = '/* File này được tạo tự động bởi trang quản trị (admin.html). Không cần sửa tay. */\n';
 const IMG_RE = /^img\/posts\/[a-z0-9-]+\.jpg$/;
+const PAGE_RE = /^bai-viet\/[a-z0-9-]+\.html$/;
 const MIME = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
     '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
@@ -37,16 +38,22 @@ function git(args) {
 
 let busy = false;
 async function publish(body) {
-    const { images = [], message } = body;
+    const { images = [], pages = [], message } = body;
     const data = String(body.data || '').replace(/\r\n/g, '\n');
     if (!data.startsWith(DATA_HEADER)) throw new Error('Dữ liệu bài viết không hợp lệ.');
     for (const im of images) if (!IMG_RE.test(im.path || '')) throw new Error('Tên ảnh không hợp lệ: ' + im.path);
+    for (const pg of pages) if (!PAGE_RE.test(pg.path || '')) throw new Error('Tên trang chia sẻ không hợp lệ: ' + pg.path);
 
     const files = [DATA_PATH];
     fs.mkdirSync(path.join(ROOT, 'img/posts'), { recursive: true });
     for (const im of images) {
         fs.writeFileSync(path.join(ROOT, im.path), Buffer.from(im.b64, 'base64'));
         files.push(im.path);
+    }
+    fs.mkdirSync(path.join(ROOT, 'bai-viet'), { recursive: true });
+    for (const pg of pages) {
+        fs.writeFileSync(path.join(ROOT, pg.path), String(pg.html), 'utf8');
+        files.push(pg.path);
     }
     fs.writeFileSync(path.join(ROOT, DATA_PATH), data, 'utf8');
 
