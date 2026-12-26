@@ -23,17 +23,6 @@ window.POSTS = [
         "interval": 3500,
         "images": [
           {
-<<<<<<< HEAD
-            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-2.jpg",
-            "caption": ""
-          },
-          {
-            "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-3.jpg",
-            "caption": ""
-          },
-          {
-=======
->>>>>>> 2ad1cefc5c14f9d8853feca18e2b8a1bf0846b50
             "src": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
             "caption": ""
           },
