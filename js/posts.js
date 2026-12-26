@@ -171,11 +171,55 @@ function startGalleries(root) {
     });
 }
 
+/* ------------------------- Copy as plain text ------------------------- */
+
+const SITE_URL = 'https://mituoianky.com.vn/';
+
+function htmlToText(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = sanitizeInline(html).replace(/<br>/g, '\n');
+    return tmp.textContent.replace(/\u00a0/g, ' ').trim();
+}
+
+/** Whole post as plain text (title, summary, content, link) – ready to paste on Facebook. */
+function postToText(post) {
+    const parts = [post.title, post.excerpt];
+    (post.blocks || []).forEach(function (block) {
+        if (block.type === 'list') {
+            parts.push((block.items || []).map(htmlToText).filter(Boolean).map(function (item, i) {
+                return (block.ordered ? (i + 1) + '. ' : '• ') + item;
+            }).join('\n'));
+        } else if (block.html) {
+            parts.push(htmlToText(block.html));
+        }
+    });
+    parts.push('Xem thêm: ' + SITE_URL + postUrl(post));
+    return parts.map(function (t) { return String(t || '').trim(); }).filter(Boolean).join('\n\n');
+}
+
+/** Copies text; falls back to execCommand where the Clipboard API is unavailable or blocked. */
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (e) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { /* ignore */ }
+        area.remove();
+        return ok;
+    }
+}
+
 /* ------------------------- List / sidebar ------------------------- */
 
-function renderPostCard(post) {
+function renderPostCard(post, colClass) {
     return `
-        <div class="col-md-6 post-col" data-category="${escapeAttr(post.category)}">
+        <div class="${typeof colClass === 'string' ? colClass : 'col-md-6'} post-col" data-category="${escapeAttr(post.category)}">
             <a href="${postUrl(post)}" class="post-card">
                 <div class="post-card-img">
                     <img src="${safeSrc(post.image)}" alt="${escapeAttr(post.title)}" loading="lazy">
@@ -208,6 +252,15 @@ function renderFeatured(containerId, excludeId) {
                 </div>
             </a>`;
     }).join('') || '<p class="text-muted mb-0">Chưa có bài viết nổi bật.</p>';
+}
+
+/** Home page: the newest featured posts as cards; hides the section if there are none. */
+function renderFeaturedCards(containerId, limit) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const featured = getSortedPosts().filter(function (p) { return p.featured; }).slice(0, limit);
+    container.innerHTML = featured.map(function (p) { return renderPostCard(p, 'col-lg-4 col-md-6'); }).join('');
+    if (!featured.length) document.getElementById(containerId + 'Section').classList.add('d-none');
 }
 
 function renderCategoryLinks(containerId) {

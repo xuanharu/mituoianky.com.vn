@@ -2,7 +2,7 @@
 window.POSTS = [
   {
     "id": "uu-dai-thang-12-mi-vat",
-    "title": "Sản phẩm bên An Ký sẽ ưu đãi giá tuỳ theo nhu cầu của khách hàng ",
+    "title": "Sản phẩm bên An Ký sẽ ưu đãi giá tuỳ theo nhu cầu của khách hàng",
     "category": "thong-bao",
     "date": "2026-12-02",
     "image": "img/posts/uu-dai-thang-12-mi-vat-mxe6co3k-1.jpg",
@@ -16,7 +16,7 @@ window.POSTS = [
       },
       {
         "type": "p",
-        "html": "Mì vắt sợi nhỏ và sợi lớn: <strong>25 – 35.000đ / 10 vắt</strong> tùy số lượng. Sợi mì dai mềm, giòn nhẹ, thơm mùi trứng, nói không với các chất phụ gia gây hại đến sức khoẻ người tiêu dùng . "
+        "html": "Mì vắt sợi nhỏ và sợi lớn: <strong>25 – 35.000đ / 10 vắt</strong> tùy số lượng. Sợi mì dai mềm, giòn nhẹ, thơm mùi trứng, nói không với các chất phụ gia gây hại đến sức khoẻ người tiêu dùng."
       },
       {
         "type": "gallery",
@@ -24,7 +24,7 @@ window.POSTS = [
         "images": [
           {
             "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-2.jpg",
-            "caption": "fnewfh"
+            "caption": ""
           },
           {
             "src": "img/posts/uu-dai-thang-12-mi-vat-mx8vcvhw-3.jpg",
@@ -101,7 +101,7 @@ window.POSTS = [
       },
       {
         "type": "quote",
-        "html": "<strong>Mẹo nhỏ:</strong> Lá sủi cảo An Ký có 3 kích cỡ 7, 8 và 10cm. 7cm phù hợp các món hấp như điểm tâm dimsum .Cỡ 8cm là vừa nhất cho hoành thánh nước cùng mì sợi  , cỡ 10cm phù hợp làm sũi nước sũi cảo chiên."
+        "html": "<strong>Mẹo nhỏ:</strong> Lá sủi cảo An Ký có 3 kích cỡ 7, 8 và 10cm. 7cm phù hợp các món hấp như điểm tâm dimsum. Cỡ 8cm là vừa nhất cho hoành thánh nước cùng mì sợi, cỡ 10cm phù hợp làm sủi cảo nước, sủi cảo chiên."
       },
       {
         "type": "gallery",
@@ -155,7 +155,7 @@ window.POSTS = [
         "items": [
           "<strong>7cm:</strong> dùng làm xíu mại hấp các món dimsum",
           "<strong>8cm:</strong> làm hoành thánh và dùng chung với mì sợi.",
-          "<strong>10cm:</strong> làm sũi cảo nước sũi cảo chiên"
+          "<strong>10cm:</strong> làm sủi cảo nước, sủi cảo chiên"
         ]
       },
       {
@@ -270,7 +270,7 @@ window.POSTS = [
         "type": "list",
         "ordered": true,
         "items": [
-          "<strong>Chọn nguyên liệu:</strong> bột mì thượng hạng, trứng tươi, nước sạch . Nói không với các chất phụ gia gây hại đến sức khoẻ người tiêu dùng .",
+          "<strong>Chọn nguyên liệu:</strong> bột mì thượng hạng, trứng tươi, nước sạch. Nói không với các chất phụ gia gây hại đến sức khoẻ người tiêu dùng.",
           "<strong>Nhào và cán bột:</strong> bột được nhào kỹ, cán nhiều lần để sợi mì đạt độ dai giòn.",
           "<strong>Cắt sợi và chia vắt:</strong> đội ngũ thợ lành nghề chia từng vắt đều tay.",
           "<strong>Đóng gói:</strong> mì được đóng túi bao bì in cơ sở rõ ràng và có hướng dẫn bảo quản."
@@ -310,7 +310,7 @@ window.POSTS = [
       },
       {
         "type": "p",
-        "html": "Sợi bản to, mềm, vàng và thơm mùi trứng. Phù hợp cho <strong>mì xào mềm , mì trộn, mì bò kho</strong> và các món cần sợi “ăn” sốt."
+        "html": "Sợi bản to, mềm, vàng và thơm mùi trứng. Phù hợp cho <strong>mì xào mềm, mì trộn, mì bò kho</strong> và các món cần sợi “ăn” sốt."
       },
       {
         "type": "h2",
@@ -350,7 +350,7 @@ window.POSTS = [
     "category": "cong-thuc",
     "date": "2026-10-22",
     "image": "img/dumpling_6.png",
-    "excerpt": "Món dimsum quen thuộc của nhà hàng Hoa nay có thể làm tại nhà với lá hoành thánh An Ký cỡ 10cm.",
+    "excerpt": "Món dimsum quen thuộc của nhà hàng Hoa nay có thể làm tại nhà với lá hoành thánh An Ký cỡ 7cm.",
     "featured": false,
     "status": "published",
     "blocks": [
